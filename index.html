@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat con Permy – Ufficio Immigrazione Perugia</title>
+<meta name="description" content="Chat a schermo intero con Permy, l'assistente virtuale (IA) dell'Ufficio Immigrazione della Questura di Perugia.">
+<meta name="theme-color" content="#0b3d91">
+<link rel="icon" href="https://lh3.googleusercontent.com/d/169fxJfVUDtHBJbEnYn3llu0nkJDMiPX6">
+<style>
+  :root{--blu:#0b3d91;--blu-scuro:#082c69;--sfondo:#f4f7fc;--testo:#1c2330;--grigio:#55627a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--sfondo);color:var(--testo);display:flex;flex-direction:column}
+  header{background:var(--blu);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px}
+  header img{width:40px;height:40px;border-radius:50%;background:#fff}
+  header .t{font-weight:700;line-height:1.2}
+  header .s{font-size:.82rem;opacity:.85}
+  header a{margin-left:auto;color:#fff;font-size:.9rem;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px;text-align:center;color:var(--grigio)}
+  main p{max-width:32em;margin:0}
+  /* la chat occupa lo spazio sotto la barra blu (su telefono a tutto schermo) */
+  elevenlabs-convai{display:block;position:fixed;left:0;right:0;top:var(--top,calc(60px + env(safe-area-inset-top)));bottom:calc(28px + env(safe-area-inset-bottom));transform:translateZ(0);z-index:5}
+  footer{font-size:.78rem;color:var(--grigio);text-align:center;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://lh3.googleusercontent.com/d/169fxJfVUDtHBJbEnYn3llu0nkJDMiPX6" alt="">
+  <div>
+    <div class="t">Permy</div>
+    <div class="s">Ufficio Immigrazione – Questura di Perugia</div>
+  </div>
+  <a href="https://sites.google.com/view/ufficioimmigrazioneperugia/home-page">← Torna al sito</a>
+</header>
+<main>
+  <p id="msg">Caricamento della chat di Permy…</p>
+</main>
+<footer>Permy è un assistente virtuale (IA): può sbagliare. In caso di dubbio prevale il sito dell'Ufficio.</footer>
+
+<elevenlabs-convai agent-id="agent_3301m9wjjwzpfqkaep0q01w9250t"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+  function adatta(){
+    var h = document.querySelector('header').offsetHeight;
+    document.documentElement.style.setProperty('--top', h + 'px');
+  }
+  adatta();
+  window.addEventListener('resize', adatta);
+  setTimeout(function(){
+    var m = document.getElementById('msg');
+    if (!m) return;
+    if (window.customElements && customElements.get('elevenlabs-convai')) m.style.visibility = 'hidden';
+    else m.textContent = 'La chat non si è caricata. Ricarica la pagina.';
+  }, 4000);
+</script>
+</body>
+</html>
